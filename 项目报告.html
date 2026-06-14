@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图书借阅管理系统 — 项目报告</title>
+<style>
+  @page { size: A4; margin: 2.5cm 2cm; }
+  body { font-family: "SimSun", "宋体", serif; font-size: 12pt; line-height: 1.8; color: #000; max-width: 210mm; margin: 0 auto; padding: 20px; }
+  h1 { font-family: "SimHei", "黑体", sans-serif; font-size: 22pt; text-align: center; margin: 30px 0; page-break-before: always; }
+  h2 { font-family: "SimHei", "黑体", sans-serif; font-size: 16pt; border-bottom: 2px solid #333; padding-bottom: 5px; margin: 30px 0 15px; page-break-after: avoid; }
+  h3 { font-family: "SimHei", "黑体", sans-serif; font-size: 14pt; margin: 20px 0 10px; }
+  h4 { font-family: "SimHei", "黑体", sans-serif; font-size: 12pt; margin: 15px 0 8px; }
+  p { text-indent: 2em; margin: 8px 0; }
+  ul, ol { margin: 8px 0 8px 2em; }
+  table { border-collapse: collapse; width: 100%; margin: 15px 0; page-break-inside: avoid; }
+  th, td { border: 1px solid #000; padding: 8px; text-align: center; font-size: 11pt; }
+  th { background-color: #ddd; }
+  pre { background: #f5f5f5; border: 1px solid #ccc; padding: 12px; font-family: "Consolas", "Courier New", monospace; font-size: 9pt; line-height: 1.4; white-space: pre-wrap; word-break: break-all; page-break-inside: avoid; overflow-x: auto; }
+  code { font-family: "Consolas", "Courier New", monospace; font-size: 9.5pt; background: #f0f0f0; padding: 1px 4px; }
+  .cover { text-align: center; page-break-after: always; padding-top: 120px; }
+  .cover h1 { font-size: 26pt; margin-bottom: 60px; }
+  .cover .info { font-size: 14pt; line-height: 3; }
+  .cover .info td { border: none; text-align: left; padding: 6px 15px; font-size: 14pt; }
+  .cover .info td.label { text-align: right; font-weight: bold; width: 35%; }
+  .toc { page-break-after: always; }
+  .toc ul { list-style: none; }
+  .toc li { margin: 8px 0; }
+  .no-indent { text-indent: 0; }
+  .caption { text-align: center; font-size: 10pt; margin: 5px 0 15px; font-style: italic; }
+  hr { margin: 30px 0; border: none; border-top: 1px solid #999; }
+  .highlight { background: #fffde7; padding: 2px 6px; }
+  .screenshot { border: 1px solid #999; display: block; margin: 10px auto; max-width: 100%; }
+  .figure-box { border: 1px dashed #999; padding: 20px; text-align: center; margin: 15px 0; background: #fafafa; page-break-inside: avoid; }
+  .figure-box pre { text-align: left; display: inline-block; background: transparent; border: none; padding: 10px; }
+  @media print {
+    body { margin: 0; padding: 0; }
+    .cover { padding-top: 80px; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 封面 ==================== -->
+<div class="cover">
+  <h1>图书借阅管理系统<br><span style="font-size:18pt;">Library Management System</span></h1>
+  <br>
+  <table class="info" style="margin: 0 auto; width: auto;">
+    <tr><td class="label">学生姓名：</td><td>[姓名]</td></tr>
+    <tr><td class="label">学  号：</td><td>[学号]</td></tr>
+    <tr><td class="label">班  级：</td><td>[班级]</td></tr>
+    <tr><td class="label">指导教师：</td><td>[指导教师]</td></tr>
+    <tr><td class="label">提交日期：</td><td>2026年6月</td></tr>
+    <tr><td class="label">视频链接：</td><td><a href="[B站或YouTube链接]">[B站或YouTube链接]</a></td></tr>
+  </table>
+</div>
+
+<!-- ==================== 目录 ==================== -->
+<div class="toc">
+  <h2 style="text-align:center; border:none;">目 录</h2>
+  <ul>
+    <li><b>1. 项目概述</b> ................................... 1
+      <ul><li>1.1 项目背景与目标 .......................... 1</li>
+      <li>1.2 主要功能 .................................. 1</li>
+      <li>1.3 运行环境与启动方式 ........................ 2</li>
+      <li>1.4 运行截图 .................................. 2</li></ul>
+    </li>
+    <li><b>2. 面向对象设计详解</b> ......................... 3
+      <ul><li>2.1 需求分析 ................................ 3</li>
+      <li>2.2 总体设计 .................................. 4</li>
+      <li>2.3 详细设计 .................................. 6</li></ul>
+    </li>
+    <li><b>3. 核心难点与解决方案</b> ....................... 7</li>
+    <li><b>4. 编译与运行说明</b> ........................... 8</li>
+    <li><b>5. 总结与心得</b> ............................... 9</li>
+    <li><b>6. 附录：完整源代码</b> ......................... 10</li>
+  </ul>
+</div>
+
+<!-- ==================== 1. 项目概述 ==================== -->
+<h1>1. 项目概述</h1>
+
+<h2>1.1 项目背景与目标</h2>
+<p>随着高校图书馆馆藏规模的不断扩大，传统的人工登记方式已难以满足高效管理的需求。图书信息管理、读者借阅记录追踪、逾期提醒等业务需要一套稳定可靠的信息化系统来支撑。</p>
+<p>本项目的目标是开发一个<b>控制台图书借阅管理系统</b>，面向图书馆的日常运营场景，实现对<b>多种类型图书</b>（纸质书、电子书、期刊）的统一管理，以及对<b>管理员与读者</b>两类用户角色的差异化功能支持。系统在技术上重点践行面向对象设计的核心思想——<b>封装、继承与多态</b>，为后续功能扩展（如接入数据库、迁移至图形界面）奠定良好的架构基础。</p>
+
+<h2>1.2 主要功能</h2>
+<p>本系统支持以下核心功能：</p>
+<ol>
+  <li><b>用户管理</b>：管理员登录、新管理员注册、读者自主注册与登录。</li>
+  <li><b>图书管理（管理员）</b>：添加图书（纸质书 / 电子书 / 期刊三种类型）、删除图书、按关键词搜索图书、列出全部藏书。</li>
+  <li><b>借阅管理（读者）</b>：搜索图书、按ISBN借书（自动计算30天到期日）、归还图书（自动检测逾期）。</li>
+  <li><b>记录查询</b>：读者查看个人借阅历史；管理员查看全系统借阅记录。</li>
+  <li><b>逾期提醒</b>：读者登录时自动检测未还的逾期图书并提醒。</li>
+  <li><b>数据持久化</b>：所有用户、图书、借阅记录保存至文本文件，重启程序后数据不丢失。</li>
+</ol>
+
+<h2>1.3 运行环境与启动方式</h2>
+<table>
+  <tr><th style="width:30%;">项目</th><th>说明</th></tr>
+  <tr><td>操作系统</td><td>Windows 11 / Windows 10 / Linux / macOS</td></tr>
+  <tr><td>编译器</td><td>g++ 8.1.0 (MinGW-W64) 或更高版本，支持 C++11</td></tr>
+  <tr><td>依赖</td><td>仅使用 C++ 标准库，无第三方依赖</td></tr>
+  <tr><td>编译命令</td><td><code>g++ -std=c++11 -o LibrarySystem.exe main.cpp user.cpp book.cpp record.cpp library.cpp</code></td></tr>
+  <tr><td>运行</td><td>双击 <code>LibrarySystem.exe</code> 或在终端执行 <code>./LibrarySystem.exe</code></td></tr>
+</table>
+
+<h2>1.4 运行截图</h2>
+<p class="caption">（请在下方插入至少两张运行截图：一张显示登录界面，一张显示核心业务操作如借书/还书结果）</p>
+
+<div class="figure-box">
+  <p>[图1：系统主菜单与登录界面截图]</p>
+</div>
+<div class="figure-box">
+  <p>[图2：读者成功借书 / 管理员列出所有藏书截图]</p>
+</div>
+
+<!-- ==================== 2. 面向对象设计详解 ==================== -->
+<h1>2. 面向对象设计详解</h1>
+
+<h2>2.1 需求分析</h2>
+
+<h3>2.1.1 项目描述</h3>
+<p>本系统模拟高校图书馆的图书管理与借阅业务。核心业务流程为：管理员将馆藏图书录入系统（支持纸质书、电子书、期刊三种载体类型）；读者注册账户后登录，可搜索并借阅在馆图书，每本书限借30天；读者归还图书时系统自动记录归还日期并检测是否逾期。所有数据在程序退出时自动持久化至文件，下次启动时恢复。</p>
+
+<h3>2.1.2 功能需求列表</h3>
+<ol>
+  <li><b>FR-01 用户登录/注册</b>：系统预置管理员账户；管理员可创建新管理员；读者可自助注册。</li>
+  <li><b>FR-02 角色差异化菜单</b>：管理员与读者登录后看到不同的功能菜单。</li>
+  <li><b>FR-03 添加图书</b>：管理员可按类型（纸质书/电子书/期刊）添加图书，录入对应的差异化属性。</li>
+  <li><b>FR-04 删除图书</b>：管理员删除指定ISBN的图书（已被借出的书不可删）。</li>
+  <li><b>FR-05 搜索图书</b>：按书名/作者/ISBN关键词模糊搜索。</li>
+  <li><b>FR-06 列出所有图书</b>：以多态方式显示每本书的类型、基本信息及特有属性。</li>
+  <li><b>FR-07 借阅图书</b>：读者按ISBN借书，系统校验可借性（未达上限、书在馆、未重复借）。</li>
+  <li><b>FR-08 归还图书</b>：读者按ISBN还书，系统自动标记归还并检测逾期。</li>
+  <li><b>FR-09 借阅记录</b>：读者查看个人记录；管理员查看所有记录。</li>
+  <li><b>FR-10 逾期提醒</b>：读者登录时自动检测并提示逾期的未还图书。</li>
+  <li><b>FR-11 数据持久化</b>：退出时保存数据，启动时加载数据。</li>
+</ol>
+
+<h3>2.1.3 典型用例分析</h3>
+<table>
+  <tr><td style="text-align:right;font-weight:bold;width:25%;">用例名称</td><td>读者借阅图书</td></tr>
+  <tr><td style="text-align:right;font-weight:bold;">参与者</td><td>读者（Reader）</td></tr>
+  <tr><td style="text-align:right;font-weight:bold;">前置条件</td><td>① 读者已注册并登录系统；② 系统中存在可借阅的图书；③ 读者当前借阅数量未达上限（5本）</td></tr>
+  <tr><td style="text-align:right;font-weight:bold;">主事件流</td><td>
+    1. 读者在菜单中选择"Borrow a book"<br>
+    2. 系统提示输入要借阅的图书ISBN<br>
+    3. 读者输入ISBN<br>
+    4. 系统验证：ISBN存在 → 图书在馆 → 读者未借过该书 → 读者未达借阅上限<br>
+    5. 系统将图书状态设为"已借出"，读者借阅列表添加该ISBN<br>
+    6. 系统创建借阅记录（包含借阅日期和到期日期=当天+30天）<br>
+    7. 系统显示借阅成功信息（书名、借阅日、到期日、剩余配额）
+  </td></tr>
+  <tr><td style="text-align:right;font-weight:bold;">后置条件</td><td>① 该图书不可被其他读者借阅；② 借阅记录持久化到文件；③ 读者配额-1</td></tr>
+</table>
+
+<!-- ==================== 2.2 ==================== -->
+<h2>2.2 总体设计</h2>
+
+<h3>2.2.1 类继承图</h3>
+<div class="figure-box">
+<pre style="font-family:Consolas,monospace; font-size:9pt;">
+                          ┌──────────────────────┐
+                          │   LibrarySystem      │  (控制器，组合所有实体)
+                          │──────────────────────│
+                          │ - users: vector&lt;User*&gt;│
+                          │ - books: vector&lt;Book*&gt;│
+                          │ - records: vector&lt;*&gt;  │
+                          │ + run() / login() ... │
+                          └──────┬───────┬───────┘
+                                 │       │
+                    ┌────────────┘       └────────────┐
+                    ▼                                 ▼
+    ┌───────────────────────┐           ┌───────────────────────┐
+    │        User           │           │        Book           │
+    │  (抽象基类)            │           │  (抽象基类)            │
+    │───────────────────────│           │───────────────────────│
+    │ # id, name, password  │           │ # isbn, title, author │
+    │───────────────────────│           │ # publisher, year      │
+    │ + display() : virtual │           │ # available            │
+    │ + getRole() : =0      │           │───────────────────────│
+    │ + showMenu(): =0      │           │ + display()  : virtual │
+    └──────────┬────────────┘           │ + getType()  : =0     │
+               │                        │ + getExtraInfo(): =0  │
+       ┌───────┴───────┐                └──────────┬────────────┘
+       ▼               ▼                           │
+┌────────────┐  ┌────────────┐       ┌─────────────┼─────────────┐
+│   Admin    │  │   Reader   │       ▼             ▼             ▼
+│────────────│  │────────────│  ┌──────────┐ ┌──────────┐ ┌──────────┐
+│ - dept     │  │ - borrowd  │  │PaperBook │ │  EBook   │ │ Journal  │
+│────────────│  │   Isbns[]  │  │──────────│ │──────────│ │──────────│
+│ + display()│  │────────────│  │ - pages  │ │ -fileSize│ │ -volume  │
+│ + getRole()│  │ + display()│  │ -coverTyp│ │ -format  │ │ -issue   │
+│ + showMenu │  │ + getRole()│  │ + getType│ │ + getType│ │ -field   │
+│            │  │ + showMenu │  │ + getExtr│ │ + getExtr│ │ + getType│
+└────────────┘  │ + borrow() │  └──────────┘ └──────────┘ │ + getExtr│
+                │ + return() │                             └──────────┘
+                └────────────┘
+
+┌──────────────────┐
+│  BorrowRecord    │
+│──────────────────│
+│ - recordId       │
+│ - userId         │
+│ - bookIsbn       │
+│ - borrowDate     │
+│ - dueDate        │
+│ - returnDate     │
+│ - returned       │
+│──────────────────│
+│ + isOverdue()    │
+│ + markReturned() │
+└──────────────────┘
+</pre>
+</div>
+<p class="caption">图1：系统类图 — 空心三角箭头表示继承关系，菱形表示组合关系</p>
+
+<h3>2.2.2 类职责说明</h3>
+<table>
+  <tr><th>类名</th><th>类型</th><th>核心职责</th></tr>
+  <tr><td><code>User</code></td><td>抽象基类</td><td>定义用户公共属性（id/name/password）和接口；声明纯虚函数 showMenu() 和 getRole() 强制派生类实现</td></tr>
+  <tr><td><code>Admin</code></td><td>User派生类</td><td>实现管理员专属菜单和功能：增删图书、查看所有用户与借阅记录</td></tr>
+  <tr><td><code>Reader</code></td><td>User派生类</td><td>实现读者专属菜单和功能：搜索、借书、还书、查看个人记录；维护已借ISBN列表</td></tr>
+  <tr><td><code>Book</code></td><td>抽象基类</td><td>定义图书公共属性（isbn/title/author等）和接口；声明纯虚函数 getType() 和 getExtraInfo() 实现多态显示</td></tr>
+  <tr><td><code>PaperBook</code></td><td>Book派生类</td><td>纸质书：增加页数(pages)和装帧类型(coverType)属性</td></tr>
+  <tr><td><code>EBook</code></td><td>Book派生类</td><td>电子书：增加文件大小(fileSizeMB)和格式(format)属性</td></tr>
+  <tr><td><code>Journal</code></td><td>Book派生类</td><td>期刊：增加卷号(volume)、期号(issue)和学科领域(field)属性</td></tr>
+  <tr><td><code>BorrowRecord</code></td><td>独立类</td><td>记录单次借阅的完整信息：借阅人、图书、日期、状态；提供逾期检测和日期计算工具</td></tr>
+  <tr><td><code>LibrarySystem</code></td><td>控制器类</td><td>系统核心：通过基类指针容器统一管理所有实体；负责菜单调度、业务逻辑协调、数据持久化</td></tr>
+</table>
+
+<h3>2.2.3 继承策略分析</h3>
+<p><b>（1）为什么设计两棵继承树？</b></p>
+<p>本系统的业务实体天然分为<b>"人"</b>（用户）和<b>"物"</b>（图书）两大范畴，两者不存在"is-a"关系，因此不可能合入同一棵继承树。为 Admin 和 Reader 提取 User 基类，以及为 PaperBook、EBook、Journal 提取 Book 基类，是符合业务语义的合理抽象。</p>
+
+<p><b>（2）为什么 User 中 showMenu() 设计为纯虚函数？</b></p>
+<p>管理员与读者的菜单项完全不同——管理员需要"添加图书""删除图书"等管理入口，读者需要"借书""还书"等服务入口。User 本身没有"默认菜单"可言，因此将 showMenu() 声明为纯虚函数（<code>virtual int showMenu() = 0</code>），强制每个派生类根据自身角色实现专属菜单。这也是<b>接口继承</b>的典型应用。</p>
+
+<p><b>（3）为什么 Book 中 protected 成员的选择？</b></p>
+<p>isbn、title、author、publisher、year、available 六个属性是所有图书共有的，且派生类 PaperBook、EBook、Journal 的 display() 和 serialize() 方法需要直接访问它们。将这些属性设为 protected 而非 private，使派生类可以直接读写而无需通过 getter/setter，兼顾了封装性和便利性。纯虚函数 getExtraInfo() 则在基类中定义了<b>扩展点</b>，由各派生类返回自己独有的属性描述。</p>
+
+<p><b>（4）多态的核心价值</b></p>
+<p>LibrarySystem 中使用 <code>vector&lt;User*&gt;</code> 和 <code>vector&lt;Book*&gt;</code> 两个基类指针容器。遍历 books 并调用 <code>b->display()</code> 时，C++ 的虚函数机制会根据对象的实际运行时类型自动分发到 PaperBook::display()、EBook::display() 或 Journal::display()，无需任何 if-else 或类型判断。这种<b>"面向接口编程"</b>的设计使得将来新增图书类型（如 AudioBook）仅需新增派生类，LibrarySystem 的现有代码几乎不用修改——这正是开闭原则（Open-Closed Principle）的体现。</p>
+
+<!-- ==================== 2.3 ==================== -->
+<h2>2.3 详细设计</h2>
+
+<h3>2.3.1 关键类的接口设计</h3>
+
+<p><b>（A）抽象基类 Book</b></p>
+<pre>class Book {
+protected:
+    std::string isbn, title, author, publisher;
+    int year;
+    bool available;
+public:
+    Book(const std::string& isbn, const std::string& title, ...);
+    virtual ~Book() {}
+
+    // 虚函数：统一的多态显示入口
+    virtual void display() const;
+
+    // 纯虚函数：派生类必须返回自己的类型标识
+    virtual std::string getType() const = 0;
+
+    // 纯虚函数：派生类必须返回自己的特有属性描述
+    virtual std::string getExtraInfo() const = 0;
+
+    // 虚函数：多态序列化（保存到文件）
+    virtual std::string serialize() const;
+
+    // 通用访问器...
+    std::string getIsbn() const;
+    bool isAvailable() const;
+    void setAvailable(bool status);
+};</pre>
+
+<p><b>（B）派生类 PaperBook</b></p>
+<pre>class PaperBook : public Book {
+private:
+    int pages;
+    std::string coverType;
+public:
+    PaperBook(const std::string& isbn, const std::string& title, ...,
+              int pages, const std::string& coverType = "Paperback");
+
+    void display() const override;       // 重写：调用Book::display() + 输出自身信息
+    std::string getType() const override; // 返回 "PaperBook"
+    std::string getExtraInfo() const override; // 返回 "1038 pages, Paperback"
+    std::string serialize() const override;    // 多态序列化
+};</pre>
+
+<p><b>（C）控制器 LibrarySystem</b></p>
+<pre>class LibrarySystem {
+private:
+    std::vector&lt;User*&gt; users;        // 基类指针 — 管理 Admin + Reader
+    std::vector&lt;Book*&gt; books;        // 基类指针 — 管理 3 种图书
+    std::vector&lt;BorrowRecord*&gt; records;
+    User* currentUser;               // 当前登录用户（多态指针）
+public:
+    void run();                       // 系统主循环
+    void displayBooks(const std::vector&lt;Book*&gt;&); // ★ 多态遍历核心
+    // ...
+};</pre>
+
+<h3>2.3.2 虚函数与多态的体现</h3>
+<p>以下是系统中多态机制最集中的代码片段——<code>displayBooks()</code> 方法：</p>
+
+<pre>void LibrarySystem::displayBooks(const std::vector&lt;Book*&gt;& bookList) {
+    if (bookList.empty()) {
+        std::cout &lt;&lt; "  (No books found)\n";
+        return;
+    }
+    for (size_t i = 0; i &lt; bookList.size(); i++) {
+        std::cout &lt;&lt; "  " &lt;&lt; (i + 1) &lt;&lt; ". ";
+        bookList[i]->display();  // ★ 多态调用！
+        // 运行时根据实际类型分发到：
+        //   PaperBook::display() → "[PaperBook] ... 1038 pages, Paperback"
+        //   EBook::display()     → "[EBook] ... 3.5MB, PDF"
+        //   Journal::display()   → "[Journal] ... Vol.580 No.12, Science"
+    }
+}</pre>
+<p>这体现了面向对象设计的核心优势：<b>调用方不需要知道具体类型，通过基类指针即可触发正确的行为</b>。图书列表的来源可以是"全馆藏书""搜索结果""某读者借阅列表"等任意场景，displayBooks() 均无需修改。</p>
+
+<h3>2.3.3 核心业务流程</h3>
+<p><b>借书流程（最重要的业务逻辑）：</b></p>
+<ol>
+  <li><b>权限校验</b>：Reader::canBorrow() 检查 borrowedIsbns.size() &lt; MAX_BORROW (5)</li>
+  <li><b>图书校验</b>：findBookByIsbn() 查找图书 → Book::isAvailable() 检查在馆 → Reader::hasBorrowed() 防重复借</li>
+  <li><b>状态更新</b>：Book::setAvailable(false) → Reader::addBorrowedIsbn()</li>
+  <li><b>记录创建</b>：new BorrowRecord(..., today, BorrowRecord::calcDueDate(today))，dueDate = 当前日期 + 30天，自动处理月末/年末跨月跨年</li>
+  <li><b>反馈</b>：显示书名、借阅日期、到期日期、剩余配额</li>
+</ol>
+<p><b>数据持久化流程：</b></p>
+<p>退出时将三个 vector 分别序列化到 <code>data/users.txt</code>、<code>data/books.txt</code>、<code>data/records.txt</code>。图书序列化利用虚函数 <code>serialize()</code>，每种图书在序列化字符串前添加类型标识（PAPER/EBOOK/JOURNAL）。加载时根据类型标识创建对应的派生类对象并存入基类指针容器，恢复运行时多态结构。</p>
+
+<!-- ==================== 3 ==================== -->
+<h1>3. 核心难点与解决方案</h1>
+
+<h2>难点：多态对象的文件持久化与反序列化</h2>
+
+<p><b>问题描述：</b></p>
+<p>系统需要在退出时将 <code>vector&lt;Book*&gt;</code> 中的所有图书保存到文件，并在下次启动时完整恢复。由于 books 容器中存放的是基类指针，实际指向的对象可能是 PaperBook、EBook 或 Journal 三种不同的派生类，它们各自拥有不同的额外属性（页数 vs 文件大小 vs 卷期号）。如果简单地遍历保存，加载时无法判断每条记录对应哪种派生类，也就无法创建正确的对象——这是一个典型的多态反序列化问题。</p>
+
+<p><b>定位过程：</b></p>
+<p>在开发初期，我曾尝试为每种图书类型创建单独的文件（paperbooks.txt / ebooks.txt / journals.txt），但这导致代码冗余、扩展困难。当我尝试用 <code>typeid</code> 判断类型时，发现 C++ 的 RTTI（运行时类型识别）虽可行，但代码耦合度高，每新增一种图书类型就需要在所有读写分支中添加新的 if 判断。</p>
+
+<p><b>最终解决方案——虚函数序列化 + 类型标识前缀：</b></p>
+<p>我采用了"自描述序列化"策略：</p>
+<ol>
+  <li>在基类 Book 中声明 <code>virtual std::string serialize() const</code></li>
+  <li>每个派生类重写 serialize()，在自己序列化字符串的最前面加上<b>类型标识</b>：</li>
+</ol>
+<pre>// PaperBook::serialize()
+stringstream ss;
+ss &lt;&lt; "PAPER|" &lt;&lt; Book::serialize() &lt;&lt; "|" &lt;&lt; pages &lt;&lt; "|" &lt;&lt; coverType;
+// 输出: PAPER|978-...|C++ Primer|...|1|1038|Paperback
+
+// EBook::serialize()
+ss &lt;&lt; "EBOOK|" &lt;&lt; Book::serialize() &lt;&lt; "|" &lt;&lt; fileSizeMB &lt;&lt; "|" &lt;&lt; format;
+// 输出: EBOOK|978-...|Design Patterns|...|1|3.5|PDF</pre>
+<ol start="3">
+  <li>加载时按第一字段判断类型，分别创建对应派生类对象：</li>
+</ol>
+<pre>if (type == "PAPER") {
+    books.push_back(new PaperBook(isbn, title, ..., pages, coverType, available));
+} else if (type == "EBOOK") {
+    books.push_back(new EBook(isbn, title, ..., fileSizeMB, format, available));
+} else if (type == "JOURNAL") {
+    books.push_back(new Journal(isbn, title, ..., volume, issue, field, available));
+}</pre>
+<p>这样，写入时通过虚函数自动分发到正确的序列化方法，读取时根据类型标识完成"工厂式"创建，二者在逻辑上形成镜像。新增图书类型只需在一处添加派生类的 serialize() 实现和在 loadData() 中添加一个 else-if 分支，改动范围极小。</p>
+
+<!-- ==================== 4 ==================== -->
+<h1>4. 编译与运行说明</h1>
+
+<table>
+  <tr><td style="font-weight:bold;width:30%;">操作系统</td><td>Windows 11 Home China 10.0.26200</td></tr>
+  <tr><td style="font-weight:bold;">编译器</td><td>g++ (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 8.1.0</td></tr>
+  <tr><td style="font-weight:bold;">C++标准</td><td>C++11</td></tr>
+  <tr><td style="font-weight:bold;">源文件清单</td><td>main.cpp, user.h, user.cpp, book.h, book.cpp, record.h, record.cpp, library.h, library.cpp</td></tr>
+</table>
+
+<p><b>编译命令：</b></p>
+<pre>g++ -std=c++11 -o LibrarySystem.exe main.cpp user.cpp book.cpp record.cpp library.cpp</pre>
+
+<p><b>运行方式：</b></p>
+<pre># Windows 命令行
+LibrarySystem.exe
+
+# 或双击 exe 文件</pre>
+
+<p><b>初始账户：</b></p>
+<table>
+  <tr><th>角色</th><th>用户名</th><th>密码</th></tr>
+  <tr><td>管理员</td><td><code>admin</code></td><td><code>admin</code></td></tr>
+  <tr><td>读者（需自行注册）</td><td>自定义</td><td>自定义</td></tr>
+</table>
+
+<p><b>运行预期：</b></p>
+<ol>
+  <li>程序启动显示欢迎界面和主菜单（Login / Register / Exit）</li>
+  <li>首次启动自动创建 data/ 目录和数据文件</li>
+  <li>管理员登录后显示管理菜单（7项功能）</li>
+  <li>读者登录后显示读者菜单（6项功能），并自动检查逾期</li>
+  <li>退出时显示"Data saved. Goodbye!"确认保存成功</li>
+</ol>
+
+<!-- ==================== 5 ==================== -->
+<h1>5. 总结与心得</h1>
+
+<h2>5.1 项目完成情况</h2>
+<table>
+  <tr><th>功能</th><th>状态</th><th>说明</th></tr>
+  <tr><td>用户登录/注册</td><td>✅ 完成</td><td>Admin预置 + Reader自助注册</td></tr>
+  <tr><td>角色差异化菜单</td><td>✅ 完成</td><td>通过 showMenu() 纯虚函数多态分发</td></tr>
+  <tr><td>三种图书类型管理</td><td>✅ 完成</td><td>PaperBook / EBook / Journal 完整增删查</td></tr>
+  <tr><td>借阅与归还</td><td>✅ 完成</td><td>含30天到期计算、逾期检测、配额控制</td></tr>
+  <tr><td>借阅记录查询</td><td>✅ 完成</td><td>个人记录 / 全部记录</td></tr>
+  <tr><td>逾期提醒</td><td>✅ 完成</td><td>读者登录时自动检测</td></tr>
+  <tr><td>数据持久化</td><td>✅ 完成</td><td>退出保存 → 启动加载，多态序列化</td></tr>
+  <tr><td>图形界面</td><td>❌ 未实现</td><td>控制台界面，符合课程控制台项目要求</td></tr>
+  <tr><td>数据库存储</td><td>❌ 未实现</td><td>当前使用文本文件，后续可升级为SQLite</td></tr>
+</table>
+
+<h2>5.2 对面向对象设计的理解深化</h2>
+<p>通过本项目，我对以下面向对象概念有了从"知道"到"会用"的转变：</p>
+<ol>
+  <li><b>继承不是目的，多态才是</b>：单纯为了"复用几行代码"而继承是脆弱的；真正有价值的继承是为多态服务——让基类指针统一操作不同类型的对象。本项目中 <code>vector&lt;Book*&gt;</code> 的设计正是这一思想的实践。</li>
+  <li><b>纯虚函数定义"协议"</b>：showMenu() 和 getExtraInfo() 作为纯虚函数，本质上定义了"你必须实现这个接口"的契约。这种设计使得后续扩展（如新增 Audiobook）安全且明确——编译器会强制检查是否实现了所有纯虚函数。</li>
+  <li><b>protected 是给"未来的派生类"用的</b>：将 Book 的核心属性设为 protected 而非 private 并辅以 public getter，是在"封装安全"与"派生类便利"之间的权衡——派生类作者（包括未来的自己）无需通过间接调用即可操作基类数据。</li>
+  <li><b>组合优于继承的适用边界</b>：LibrarySystem 与 User/Book 之间使用的是组合（有 has-a 关系），而非继承。这避免了"图书馆是一个用户"这种语义错误。继承和组合各有适用场景，本项目恰好同时展示了二者。</li>
+</ol>
+
+<h2>5.3 收获与不足</h2>
+<p><b>主要收获：</b></p>
+<ul>
+  <li>掌握了从需求分析→类图设计→编码实现→测试验证的完整软件工程流程。</li>
+  <li>深入理解了虚函数表（vtable）在多态分发中的底层作用。</li>
+  <li>学会了如何设计可扩展的序列化协议来解决多态持久化问题。</li>
+</ul>
+<p><b>不足之处与改进方向：</b></p>
+<ul>
+  <li>当前使用文本文件存储，并发访问和数据量增大时性能有限，后续可升级为 SQLite 或 MySQL。</li>
+  <li>缺少单元测试，所有验证依赖手动操作。引入 Google Test 框架可提升代码可靠性。</li>
+  <li>控制台界面交互性有限，可考虑迁移至 Qt 等图形框架。</li>
+  <li>借阅期限（30天）当前为硬编码，应提取为可配置参数。</li>
+</ul>
+
+<!-- ==================== 6 ==================== -->
+<h1>6. 附录：完整源代码</h1>
+
+<h2>6.1 文件清单</h2>
+<table>
+  <tr><th>文件名</th><th>行数</th><th>说明</th></tr>
+  <tr><td>main.cpp</td><td>~20</td><td>程序入口，创建 LibrarySystem 并启动</td></tr>
+  <tr><td>user.h</td><td>~75</td><td>User/Admin/Reader 类声明</td></tr>
+  <tr><td>user.cpp</td><td>~100</td><td>User/Admin/Reader 类实现</td></tr>
+  <tr><td>book.h</td><td>~95</td><td>Book/PaperBook/EBook/Journal 类声明</td></tr>
+  <tr><td>book.cpp</td><td>~135</td><td>Book/PaperBook/EBook/Journal 类实现</td></tr>
+  <tr><td>record.h</td><td>~45</td><td>BorrowRecord 类声明</td></tr>
+  <tr><td>record.cpp</td><td>~110</td><td>BorrowRecord 类实现（含日期工具函数）</td></tr>
+  <tr><td>library.h</td><td>~50</td><td>LibrarySystem 控制器类声明</td></tr>
+  <tr><td>library.cpp</td><td>~430</td><td>LibrarySystem 全部业务逻辑实现</td></tr>
+  <tr><td colspan="2"><b>总计</b></td><td><b>约 1060 行 C++ 代码</b></td></tr>
+</table>
+
+<h2>6.2 GitHub 仓库链接</h2>
+<p>完整源代码见：<a href="[GitHub仓库链接]">[GitHub仓库链接]</a></p>
+
+<h2>6.3 关键源代码</h2>
+
+<h3>main.cpp</h3>
+<pre>// ============================================================
+// 图书借阅管理系统 (Library Management System)
+// 版本: 2.0
+// 编译: g++ -std=c++11 -o LibrarySystem.exe main.cpp user.cpp book.cpp record.cpp library.cpp
+// ============================================================
+#include "library.h"
+
+int main() {
+    LibrarySystem system;
+    system.run();
+    return 0;
+}</pre>
+
+<h3>user.h</h3>
+<pre>#ifndef USER_H
+#define USER_H
+
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;iostream&gt;
+
+class User {
+private:
+    std::string id, name, password;
+public:
+    User(const std::string& id, const std::string& name, const std::string& password);
+    virtual ~User() {}
+    std::string getId() const;
+    std::string getName() const;
+    std::string getPassword() const;
+    void setName(const std::string& name);
+    void setPassword(const std::string& password);
+    virtual void display() const;
+    virtual std::string getRole() const = 0;
+    virtual int showMenu() = 0;
+    bool checkPassword(const std::string& pwd) const;
+};
+
+class Admin : public User {
+private:
+    std::string department;
+public:
+    Admin(const std::string& id, const std::string& name,
+          const std::string& password, const std::string& department = "Library");
+    void display() const override;
+    std::string getRole() const override;
+    int showMenu() override;
+    std::string getDepartment() const;
+};
+
+class Reader : public User {
+public:
+    static const int MAX_BORROW = 5;
+private:
+    std::vector&lt;std::string&gt; borrowedIsbns;
+public:
+    Reader(const std::string& id, const std::string& name, const std::string& password);
+    void display() const override;
+    std::string getRole() const override;
+    int showMenu() override;
+    bool canBorrow() const;
+    int getBorrowedCount() const;
+    const std::vector&lt;std::string&gt;& getBorrowedIsbns() const;
+    bool hasBorrowed(const std::string& isbn) const;
+    void addBorrowedIsbn(const std::string& isbn);
+    void removeBorrowedIsbn(const std::string& isbn);
+};
+
+#endif</pre>
+
+<h3>book.h</h3>
+<pre>#ifndef BOOK_H
+#define BOOK_H
+
+#include &lt;string&gt;
+#include &lt;iostream&gt;
+
+class Book {
+protected:
+    std::string isbn, title, author, publisher;
+    int year;
+    bool available;
+public:
+    Book(const std::string& isbn, const std::string& title,
+         const std::string& author, const std::string& publisher,
+         int year, bool available = true);
+    virtual ~Book() {}
+    std::string getIsbn() const;
+    std::string getTitle() const;
+    std::string getAuthor() const;
+    std::string getPublisher() const;
+    int getYear() const;
+    bool isAvailable() const;
+    void setAvailable(bool status);
+    virtual void display() const;
+    virtual std::string getType() const = 0;        // 纯虚函数
+    virtual std::string getExtraInfo() const = 0;   // 纯虚函数
+    virtual std::string serialize() const;
+};
+
+class PaperBook : public Book {
+private:
+    int pages;
+    std::string coverType;
+public:
+    PaperBook(const std::string& isbn, const std::string& title,
+              const std::string& author, const std::string& publisher,
+              int year, int pages, const std::string& coverType = "Paperback",
+              bool available = true);
+    void display() const override;
+    std::string getType() const override;
+    std::string getExtraInfo() const override;
+    std::string serialize() const override;
+    int getPages() const;
+    std::string getCoverType() const;
+};
+
+class EBook : public Book {
+private:
+    double fileSizeMB;
+    std::string format;
+public:
+    EBook(const std::string& isbn, const std::string& title,
+          const std::string& author, const std::string& publisher,
+          int year, double fileSizeMB, const std::string& format = "PDF",
+          bool available = true);
+    void display() const override;
+    std::string getType() const override;
+    std::string getExtraInfo() const override;
+    std::string serialize() const override;
+    double getFileSizeMB() const;
+    std::string getFormat() const;
+};
+
+class Journal : public Book {
+private:
+    int volume, issue;
+    std::string field;
+public:
+    Journal(const std::string& isbn, const std::string& title,
+            const std::string& author, const std::string& publisher,
+            int year, int volume, int issue, const std::string& field = "General",
+            bool available = true);
+    void display() const override;
+    std::string getType() const override;
+    std::string getExtraInfo() const override;
+    std::string serialize() const override;
+    int getVolume() const;
+    int getIssue() const;
+    std::string getField() const;
+};
+
+#endif</pre>
+
+<h3>user.cpp</h3>
+<pre>
+#include "user.h"
+
+// ==================== User 基类实现 ====================
+
+User::User(const std::string&amp; id, const std::string&amp; name, const std::string&amp; password)
+    : id(id), name(name), password(password) {
+}
+
+std::string User::getId() const {
+    return id;
+}
+
+std::string User::getName() const {
+    return name;
+}
+
+std::string User::getPassword() const {
+    return password;
+}
+
+void User::setName(const std::string&amp; name) {
+    this-&gt;name = name;
+}
+
+void User::setPassword(const std::string&amp; password) {
+    this-&gt;password = password;
+}
+
+void User::display() const {
+    std::cout &lt;&lt; "ID: " &lt;&lt; id &lt;&lt; " | Name: " &lt;&lt; name &lt;&lt; " | Role: " &lt;&lt; getRole();
+}
+
+bool User::checkPassword(const std::string&amp; pwd) const {
+    return password == pwd;
+}
+
+// ==================== Admin 类实现 ====================
+
+Admin::Admin(const std::string&amp; id, const std::string&amp; name,
+             const std::string&amp; password, const std::string&amp; department)
+    : User(id, name, password), department(department) {
+}
+
+void Admin::display() const {
+    User::display();
+    std::cout &lt;&lt; " | Department: " &lt;&lt; department &lt;&lt; std::endl;
+}
+
+std::string Admin::getRole() const {
+    return "Admin";
+}
+
+int Admin::showMenu() {
+    std::cout &lt;&lt; "\n";
+    std::cout &lt;&lt; "+========================================+\n";
+    std::cout &lt;&lt; "|         ADMIN MANAGEMENT MENU          |\n";
+    std::cout &lt;&lt; "+========================================+\n";
+    std::cout &lt;&lt; "|  1. Add a new book                     |\n";
+    std::cout &lt;&lt; "|  2. Delete a book                      |\n";
+    std::cout &lt;&lt; "|  3. Search books                       |\n";
+    std::cout &lt;&lt; "|  4. List all books                     |\n";
+    std::cout &lt;&lt; "|  5. List all users                     |\n";
+    std::cout &lt;&lt; "|  6. View all borrow records            |\n";
+    std::cout &lt;&lt; "|  7. Add a new admin account            |\n";
+    std::cout &lt;&lt; "|  0. Logout                             |\n";
+    std::cout &lt;&lt; "+========================================+\n";
+    std::cout &lt;&lt; "Enter your choice: ";
+
+    int choice;
+    std::cin &gt;&gt; choice;
+    std::cin.ignore();  // 清除缓冲区中的换行符
+    return choice;
+}
+
+std::string Admin::getDepartment() const {
+    return department;
+}
+
+// ==================== Reader 类实现 ====================
+
+Reader::Reader(const std::string&amp; id, const std::string&amp; name,
+               const std::string&amp; password)
+    : User(id, name, password) {
+}
+
+void Reader::display() const {
+    User::display();
+    std::cout &lt;&lt; " | Borrowed: " &lt;&lt; borrowedIsbns.size() &lt;&lt; "/" &lt;&lt; MAX_BORROW &lt;&lt; std::endl;
+}
+
+std::string Reader::getRole() const {
+    return "Reader";
+}
+
+int Reader::showMenu() {
+    std::cout &lt;&lt; "\n";
+    std::cout &lt;&lt; "+========================================+\n";
+    std::cout &lt;&lt; "|         READER MAIN MENU               |\n";
+    std::cout &lt;&lt; "+========================================+\n";
+    std::cout &lt;&lt; "|  1. Search books                       |\n";
+    std::cout &lt;&lt; "|  2. List all books                     |\n";
+    std::cout &lt;&lt; "|  3. Borrow a book                      |\n";
+    std::cout &lt;&lt; "|  4. Return a book                      |\n";
+    std::cout &lt;&lt; "|  5. View my borrow records             |\n";
+    std::cout &lt;&lt; "|  6. View my profile                    |\n";
+    std::cout &lt;&lt; "|  0. Logout                             |\n";
+    std::cout &lt;&lt; "+========================================+\n";
+    std::cout &lt;&lt; "Enter your choice: ";
+
+    int choice;
+    std::cin &gt;&gt; choice;
+    std::cin.ignore();  // 清除缓冲区中的换行符
+    return choice;
+}
+
+bool Reader::canBorrow() const {
+    return static_cast&lt;int&gt;(borrowedIsbns.size()) &lt; MAX_BORROW;
+}
+
+int Reader::getBorrowedCount() const {
+    return static_cast&lt;int&gt;(borrowedIsbns.size());
+}
+
+const std::vector&lt;std::string&gt;&amp; Reader::getBorrowedIsbns() const {
+    return borrowedIsbns;
+}
+
+bool Reader::hasBorrowed(const std::string&amp; isbn) const {
+    for (const auto&amp; bIsbn : borrowedIsbns) {
+        if (bIsbn == isbn) return true;
+    }
+    return false;
+}
+
+void Reader::addBorrowedIsbn(const std::string&amp; isbn) {
+    borrowedIsbns.push_back(isbn);
+}
+
+void Reader::removeBorrowedIsbn(const std::string&amp; isbn) {
+    for (auto it = borrowedIsbns.begin(); it != borrowedIsbns.end(); ++it) {
+        if (*it == isbn) {
+            borrowedIsbns.erase(it);
+            return;
+        }
+    }
+}
+</pre>
+
+<h3>book.cpp</h3>
+<pre>
+#include "book.h"
+#include &lt;sstream&gt;
+#include &lt;iomanip&gt;
+
+// ==================== Book 基类实现 ====================
+
+Book::Book(const std::string&amp; isbn, const std::string&amp; title,
+           const std::string&amp; author, const std::string&amp; publisher,
+           int year, bool available)
+    : isbn(isbn), title(title), author(author), publisher(publisher),
+      year(year), available(available) {
+}
+
+std::string Book::getIsbn() const {
+    return isbn;
+}
+
+std::string Book::getTitle() const {
+    return title;
+}
+
+std::string Book::getAuthor() const {
+    return author;
+}
+
+std::string Book::getPublisher() const {
+    return publisher;
+}
+
+int Book::getYear() const {
+    return year;
+}
+
+bool Book::isAvailable() const {
+    return available;
+}
+
+void Book::setAvailable(bool status) {
+    available = status;
+}
+
+void Book::setPublisher(const std::string&amp; publisher) {
+    this-&gt;publisher = publisher;
+}
+
+void Book::setYear(int year) {
+    this-&gt;year = year;
+}
+
+void Book::display() const {
+    std::cout &lt;&lt; "[" &lt;&lt; getType() &lt;&lt; "] "
+              &lt;&lt; "ISBN: " &lt;&lt; isbn
+              &lt;&lt; " | " &lt;&lt; title
+              &lt;&lt; " | by " &lt;&lt; author
+              &lt;&lt; " | " &lt;&lt; publisher &lt;&lt; ", " &lt;&lt; year
+              &lt;&lt; " | " &lt;&lt; (available ? "AVAILABLE" : "BORROWED")
+              &lt;&lt; " | " &lt;&lt; getExtraInfo();
+}
+
+std::string Book::serialize() const {
+    std::stringstream ss;
+    ss &lt;&lt; isbn &lt;&lt; "|" &lt;&lt; title &lt;&lt; "|" &lt;&lt; author &lt;&lt; "|" &lt;&lt; publisher &lt;&lt; "|"
+       &lt;&lt; year &lt;&lt; "|" &lt;&lt; (available ? "1" : "0");
+    return ss.str();
+}
+
+// ==================== PaperBook 实现 ====================
+
+PaperBook::PaperBook(const std::string&amp; isbn, const std::string&amp; title,
+                     const std::string&amp; author, const std::string&amp; publisher,
+                     int year, int pages, const std::string&amp; coverType,
+                     bool available)
+    : Book(isbn, title, author, publisher, year, available),
+      pages(pages), coverType(coverType) {
+}
+
+void PaperBook::display() const {
+    Book::display();
+    std::cout &lt;&lt; std::endl;
+}
+
+std::string PaperBook::getType() const {
+    return "PaperBook";
+}
+
+std::string PaperBook::getExtraInfo() const {
+    std::stringstream ss;
+    ss &lt;&lt; pages &lt;&lt; " pages, " &lt;&lt; coverType;
+    return ss.str();
+}
+
+std::string PaperBook::serialize() const {
+    std::stringstream ss;
+    ss &lt;&lt; "PAPER|" &lt;&lt; Book::serialize() &lt;&lt; "|" &lt;&lt; pages &lt;&lt; "|" &lt;&lt; coverType;
+    return ss.str();
+}
+
+int PaperBook::getPages() const {
+    return pages;
+}
+
+std::string PaperBook::getCoverType() const {
+    return coverType;
+}
+
+// ==================== EBook 实现 ====================
+
+EBook::EBook(const std::string&amp; isbn, const std::string&amp; title,
+             const std::string&amp; author, const std::string&amp; publisher,
+             int year, double fileSizeMB, const std::string&amp; format,
+             bool available)
+    : Book(isbn, title, author, publisher, year, available),
+      fileSizeMB(fileSizeMB), format(format) {
+}
+
+void EBook::display() const {
+    Book::display();
+    std::cout &lt;&lt; std::endl;
+}
+
+std::string EBook::getType() const {
+    return "EBook";
+}
+
+std::string EBook::getExtraInfo() const {
+    std::stringstream ss;
+    ss &lt;&lt; std::fixed &lt;&lt; std::setprecision(1) &lt;&lt; fileSizeMB &lt;&lt; "MB, " &lt;&lt; format;
+    return ss.str();
+}
+
+std::string EBook::serialize() const {
+    std::stringstream ss;
+    ss &lt;&lt; "EBOOK|" &lt;&lt; Book::serialize() &lt;&lt; "|"
+       &lt;&lt; std::fixed &lt;&lt; std::setprecision(1) &lt;&lt; fileSizeMB &lt;&lt; "|" &lt;&lt; format;
+    return ss.str();
+}
+
+double EBook::getFileSizeMB() const {
+    return fileSizeMB;
+}
+
+std::string EBook::getFormat() const {
+    return format;
+}
+
+// ==================== Journal 实现 ====================
+
+Journal::Journal(const std::string&amp; isbn, const std::string&amp; title,
+                 const std::string&amp; author, const std::string&amp; publisher,
+                 int year, int volume, int issue, const std::string&amp; field,
+                 bool available)
+    : Book(isbn, title, author, publisher, year, available),
+      volume(volume), issue(issue), field(field) {
+}
+
+void Journal::display() const {
+    Book::display();
+    std::cout &lt;&lt; std::endl;
+}
+
+std::string Journal::getType() const {
+    return "Journal";
+}
+
+std::string Journal::getExtraInfo() const {
+    std::stringstream ss;
+    ss &lt;&lt; "Vol." &lt;&lt; volume &lt;&lt; " No." &lt;&lt; issue &lt;&lt; ", " &lt;&lt; field;
+    return ss.str();
+}
+
+std::string Journal::serialize() const {
+    std::stringstream ss;
+    ss &lt;&lt; "JOURNAL|" &lt;&lt; Book::serialize() &lt;&lt; "|"
+       &lt;&lt; volume &lt;&lt; "|" &lt;&lt; issue &lt;&lt; "|" &lt;&lt; field;
+    return ss.str();
+}
+
+int Journal::getVolume() const {
+    return volume;
+}
+
+int Journal::getIssue() const {
+    return issue;
+}
+
+std::string Journal::getField() const {
+    return field;
+}
+</pre>
+
+<h3>record.h</h3>
+<pre>
+#ifndef RECORD_H
+#define RECORD_H
+
+#include &lt;string&gt;
+#include &lt;iostream&gt;
+
+// ============================================================
+// BorrowRecord - 借阅记录类
+// 记录每次借书操作的完整信息，支持逾期检测
+// ============================================================
+class BorrowRecord {
+private:
+    int recordId;        // 记录唯一编号
+    std::string userId;  // 借阅者ID
+    std::string bookIsbn;// 图书ISBN
+    std::string borrowDate; // 借阅日期 (YYYY-MM-DD)
+    std::string dueDate;    // 应还日期 (YYYY-MM-DD)
+    std::string returnDate; // 实际归还日期，空字符串表示未还
+    bool returned;       // 是否已归还
+
+public:
+    BorrowRecord(int recordId, const std::string&amp; userId,
+                 const std::string&amp; bookIsbn, const std::string&amp; borrowDate,
+                 const std::string&amp; dueDate);
+
+    // --- 属性访问器 ---
+    int getRecordId() const;
+    std::string getUserId() const;
+    std::string getBookIsbn() const;
+    std::string getBorrowDate() const;
+    std::string getDueDate() const;
+    std::string getReturnDate() const;
+    bool isReturned() const;
+
+    // --- 归还操作 ---
+    void markReturned(const std::string&amp; returnDate);
+
+    // --- 逾期检测：比较当前日期与应还日期 ---
+    bool isOverdue(const std::string&amp; currentDate) const;
+
+    // --- 显示借阅记录 ---
+    void display() const;
+
+    // --- 序列化为文件存储格式 ---
+    std::string serialize() const;
+
+    // --- 静态工具函数：日期比较（date1 &lt; date2 返回true） ---
+    static bool dateLess(const std::string&amp; d1, const std::string&amp; d2);
+
+    // --- 静态工具函数：计算到期日（借阅日期 + 30天） ---
+    static std::string calcDueDate(const std::string&amp; borrowDate);
+
+    // --- 静态工具函数：获取当前日期字符串 ---
+    static std::string getCurrentDate();
+};
+
+#endif // RECORD_H
+</pre>
+
+<h3>record.cpp</h3>
+<pre>
+#include "record.h"
+#include &lt;sstream&gt;
+#include &lt;ctime&gt;
+#include &lt;iomanip&gt;
+
+// ==================== BorrowRecord 实现 ====================
+
+BorrowRecord::BorrowRecord(int recordId, const std::string&amp; userId,
+                           const std::string&amp; bookIsbn,
+                           const std::string&amp; borrowDate,
+                           const std::string&amp; dueDate)
+    : recordId(recordId), userId(userId), bookIsbn(bookIsbn),
+      borrowDate(borrowDate), dueDate(dueDate), returned(false) {
+}
+
+int BorrowRecord::getRecordId() const {
+    return recordId;
+}
+
+std::string BorrowRecord::getUserId() const {
+    return userId;
+}
+
+std::string BorrowRecord::getBookIsbn() const {
+    return bookIsbn;
+}
+
+std::string BorrowRecord::getBorrowDate() const {
+    return borrowDate;
+}
+
+std::string BorrowRecord::getDueDate() const {
+    return dueDate;
+}
+
+std::string BorrowRecord::getReturnDate() const {
+    return returnDate;
+}
+
+bool BorrowRecord::isReturned() const {
+    return returned;
+}
+
+void BorrowRecord::markReturned(const std::string&amp; returnDate) {
+    this-&gt;returnDate = returnDate;
+    this-&gt;returned = true;
+}
+
+bool BorrowRecord::isOverdue(const std::string&amp; currentDate) const {
+    if (returned) return false;  // 已还的不算逾期
+    return dateLess(dueDate, currentDate);
+}
+
+void BorrowRecord::display() const {
+    std::cout &lt;&lt; "Record #" &lt;&lt; recordId
+              &lt;&lt; " | User: " &lt;&lt; userId
+              &lt;&lt; " | ISBN: " &lt;&lt; bookIsbn
+              &lt;&lt; " | Borrowed: " &lt;&lt; borrowDate
+              &lt;&lt; " | Due: " &lt;&lt; dueDate;
+    if (returned) {
+        std::cout &lt;&lt; " | Returned: " &lt;&lt; returnDate;
+    } else {
+        std::cout &lt;&lt; " | Status: " &lt;&lt; (isOverdue(getCurrentDate()) ? "OVERDUE!" : "Active");
+    }
+    std::cout &lt;&lt; std::endl;
+}
+
+std::string BorrowRecord::serialize() const {
+    std::stringstream ss;
+    ss &lt;&lt; recordId &lt;&lt; "|" &lt;&lt; userId &lt;&lt; "|" &lt;&lt; bookIsbn &lt;&lt; "|"
+       &lt;&lt; borrowDate &lt;&lt; "|" &lt;&lt; dueDate &lt;&lt; "|"
+       &lt;&lt; (returned ? returnDate : "NULL") &lt;&lt; "|"
+       &lt;&lt; (returned ? "1" : "0");
+    return ss.str();
+}
+
+// 日期比较：解析 "YYYY-MM-DD" 字符串进行数值比较
+bool BorrowRecord::dateLess(const std::string&amp; d1, const std::string&amp; d2) {
+    int y1, m1, day1, y2, m2, day2;
+    char dash;
+    std::stringstream ss1(d1), ss2(d2);
+    ss1 &gt;&gt; y1 &gt;&gt; dash &gt;&gt; m1 &gt;&gt; dash &gt;&gt; day1;
+    ss2 &gt;&gt; y2 &gt;&gt; dash &gt;&gt; m2 &gt;&gt; dash &gt;&gt; day2;
+
+    if (y1 != y2) return y1 &lt; y2;
+    if (m1 != m2) return m1 &lt; m2;
+    return day1 &lt; day2;
+}
+
+// 计算到期日：借阅日期 + 30天
+std::string BorrowRecord::calcDueDate(const std::string&amp; borrowDate) {
+    int y, m, d;
+    char dash;
+    std::stringstream ss(borrowDate);
+    ss &gt;&gt; y &gt;&gt; dash &gt;&gt; m &gt;&gt; dash &gt;&gt; d;
+
+    // 每月天数表（平年）
+    int daysInMonth[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    // 闰年二月调整
+    if ((y % 4 == 0 &amp;&amp; y % 100 != 0) || y % 400 == 0) {
+        daysInMonth[2] = 29;
+    }
+
+    d += 30;  // 借阅期限30天
+    while (d &gt; daysInMonth[m]) {
+        d -= daysInMonth[m];
+        m++;
+        if (m &gt; 12) {
+            m = 1;
+            y++;
+
+            // 重新检查闰年
+            if ((y % 4 == 0 &amp;&amp; y % 100 != 0) || y % 400 == 0) {
+                daysInMonth[2] = 29;
+            } else {
+                daysInMonth[2] = 28;
+            }
+        }
+    }
+
+    std::stringstream result;
+    result &lt;&lt; y &lt;&lt; "-"
+           &lt;&lt; std::setw(2) &lt;&lt; std::setfill('0') &lt;&lt; m &lt;&lt; "-"
+           &lt;&lt; std::setw(2) &lt;&lt; std::setfill('0') &lt;&lt; d;
+    return result.str();
+}
+
+std::string BorrowRecord::getCurrentDate() {
+    time_t now = time(nullptr);
+    struct tm* t = localtime(&amp;now);
+
+    std::stringstream ss;
+    ss &lt;&lt; (t-&gt;tm_year + 1900) &lt;&lt; "-"
+       &lt;&lt; std::setw(2) &lt;&lt; std::setfill('0') &lt;&lt; (t-&gt;tm_mon + 1) &lt;&lt; "-"
+       &lt;&lt; std::setw(2) &lt;&lt; std::setfill('0') &lt;&lt; t-&gt;tm_mday;
+    return ss.str();
+}
+</pre>
+
+<h3>library.h</h3>
+<pre>
+#ifndef LIBRARY_H
+#define LIBRARY_H
+
+#include "user.h"
+#include "book.h"
+#include "record.h"
+#include &lt;vector&gt;
+#include &lt;string&gt;
+
+// ============================================================
+// LibrarySystem - 图书馆核心控制器
+// 使用组合模式管理所有用户、图书和借阅记录
+// 通过基类指针实现多态统一管理
+// ============================================================
+class LibrarySystem {
+private:
+    std::vector&lt;User*&gt; users;            // 用户容器（基类指针，多态管理）
+    std::vector&lt;Book*&gt; books;            // 图书容器（基类指针，多态管理）
+    std::vector&lt;BorrowRecord*&gt; records;  // 借阅记录容器
+    User* currentUser;                   // 当前登录用户
+    int nextRecordId;                    // 下一个借阅记录编号
+    bool running;                        // 系统运行标志
+
+    // --- 数据持久化 ---
+    void loadData();    // 从文件加载数据
+    void saveData();    // 保存数据到文件
+    void ensureDataDir();
+
+    // --- 管理员功能 ---
+    void adminLoop();
+    void adminAddBook();
+    void adminDeleteBook();
+    void adminSearchBooks();
+    void adminListAllBooks();
+    void adminListAllUsers();
+    void adminViewAllRecords();
+    void adminAddNewAdmin();
+
+    // --- 读者功能 ---
+    void readerLoop();
+    void readerSearchBooks();
+    void readerListAllBooks();
+    void readerBorrowBook();
+    void readerReturnBook();
+    void readerViewMyRecords();
+    void readerViewProfile();
+
+    // --- 通用功能 ---
+    void loginScreen();
+    void registerScreen();
+    void displayBooks(const std::vector&lt;Book*&gt;&amp; bookList);
+    void checkOverdueBooks(Reader* reader);
+
+    // --- 查询辅助 ---
+    User* findUserById(const std::string&amp; id);
+    Book* findBookByIsbn(const std::string&amp; isbn);
+    std::vector&lt;Book*&gt; searchBooks(const std::string&amp; keyword);
+    std::vector&lt;BorrowRecord*&gt; getRecordsByUser(const std::string&amp; userId);
+    std::vector&lt;BorrowRecord*&gt; getActiveRecordsByUser(const std::string&amp; userId);
+
+    // --- 清理资源 ---
+    void cleanup();
+
+public:
+    LibrarySystem();
+    ~LibrarySystem();
+
+    // 启动系统主循环
+    void run();
+};
+
+#endif // LIBRARY_H
+</pre>
+
+<h3>library.cpp</h3>
+<pre>
+#include "library.h"
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+#include &lt;algorithm&gt;
+#include &lt;cstdlib&gt;
+#include &lt;sys/stat.h&gt;
+
+#ifdef _WIN32
+    #include &lt;direct.h&gt;
+    #define MKDIR(path) _mkdir(path)
+#else
+    #include &lt;sys/stat.h&gt;
+    #define MKDIR(path) mkdir(path, 0755)
+#endif
+
+// ==================== 构造与析构 ====================
+
+LibrarySystem::LibrarySystem()
+    : currentUser(nullptr), nextRecordId(1), running(true) {
+}
+
+LibrarySystem::~LibrarySystem() {
+    cleanup();
+}
+
+void LibrarySystem::cleanup() {
+    for (auto u : users) delete u;
+    for (auto b : books) delete b;
+    for (auto r : records) delete r;
+    users.clear();
+    books.clear();
+    records.clear();
+}
+
+// ==================== 数据持久化 ====================
+
+void LibrarySystem::ensureDataDir() {
+    MKDIR("data");
+}
+
+void LibrarySystem::loadData() {
+    ensureDataDir();
+    std::string line;
+
+    // --- 加载用户数据 ---
+    // 格式: id|name|password|role|extra
+    std::ifstream userFile("data/users.txt");
+    if (userFile.is_open()) {
+        while (std::getline(userFile, line)) {
+            if (line.empty()) continue;
+            std::stringstream ss(line);
+            std::string id, name, pwd, role, extra;
+            std::getline(ss, id, '|');
+            std::getline(ss, name, '|');
+            std::getline(ss, pwd, '|');
+            std::getline(ss, role, '|');
+            std::getline(ss, extra, '|');  // 借阅ISBN列表或部门
+
+            if (role == "Admin") {
+                users.push_back(new Admin(id, name, pwd, extra));
+            } else if (role == "Reader") {
+                Reader* r = new Reader(id, name, pwd);
+                // 恢复已借阅的ISBN列表（逗号分隔）
+                if (!extra.empty()) {
+                    std::stringstream issns(extra);
+                    std::string isbn;
+                    while (std::getline(issns, isbn, ',')) {
+                        if (!isbn.empty()) r-&gt;addBorrowedIsbn(isbn);
+                    }
+                }
+                users.push_back(r);
+            }
+        }
+        userFile.close();
+    } else {
+        // 首次运行：创建默认管理员账户
+        users.push_back(new Admin("admin", "System Admin", "admin", "Library"));
+    }
+
+    // --- 加载图书数据 ---
+    // 格式: type|isbn|title|author|publisher|year|available|extra...
+    std::ifstream bookFile("data/books.txt");
+    if (bookFile.is_open()) {
+        while (std::getline(bookFile, line)) {
+            if (line.empty()) continue;
+            std::stringstream ss(line);
+            std::string type;
+            std::getline(ss, type, '|');
+
+            if (type == "PAPER") {
+                std::string isbn, title, author, publisher, yearStr, pagesStr, coverType, availStr;
+                std::getline(ss, isbn, '|');
+                std::getline(ss, title, '|');
+                std::getline(ss, author, '|');
+                std::getline(ss, publisher, '|');
+                std::getline(ss, yearStr, '|');
+                std::getline(ss, availStr, '|');
+                std::getline(ss, pagesStr, '|');
+                std::getline(ss, coverType, '|');
+                books.push_back(new PaperBook(isbn, title, author, publisher,
+                    std::stoi(yearStr), std::stoi(pagesStr), coverType,
+                    availStr == "1"));
+            } else if (type == "EBOOK") {
+                std::string isbn, title, author, publisher, yearStr, availStr, sizeStr, format;
+                std::getline(ss, isbn, '|');
+                std::getline(ss, title, '|');
+                std::getline(ss, author, '|');
+                std::getline(ss, publisher, '|');
+                std::getline(ss, yearStr, '|');
+                std::getline(ss, availStr, '|');
+                std::getline(ss, sizeStr, '|');
+                std::getline(ss, format, '|');
+                books.push_back(new EBook(isbn, title, author, publisher,
+                    std::stoi(yearStr), std::stod(sizeStr), format,
+                    availStr == "1"));
+            } else if (type == "JOURNAL") {
+                std::string isbn, title, author, publisher, yearStr, availStr,
+                           volStr, issueStr, field;
+                std::getline(ss, isbn, '|');
+                std::getline(ss, title, '|');
+                std::getline(ss, author, '|');
+                std::getline(ss, publisher, '|');
+                std::getline(ss, yearStr, '|');
+                std::getline(ss, availStr, '|');
+                std::getline(ss, volStr, '|');
+                std::getline(ss, issueStr, '|');
+                std::getline(ss, field, '|');
+                books.push_back(new Journal(isbn, title, author, publisher,
+                    std::stoi(yearStr), std::stoi(volStr), std::stoi(issueStr),
+                    field, availStr == "1"));
+            }
+        }
+        bookFile.close();
+    }
+
+    // --- 加载借阅记录 ---
+    // 格式: id|userId|bookIsbn|borrowDate|dueDate|returnDate|returned
+    std::ifstream recordFile("data/records.txt");
+    if (recordFile.is_open()) {
+        while (std::getline(recordFile, line)) {
+            if (line.empty()) continue;
+            std::stringstream ss(line);
+            std::string idStr, userId, bookIsbn, borrowDate, dueDate, returnDate, returnedStr;
+            std::getline(ss, idStr, '|');
+            std::getline(ss, userId, '|');
+            std::getline(ss, bookIsbn, '|');
+            std::getline(ss, borrowDate, '|');
+            std::getline(ss, dueDate, '|');
+            std::getline(ss, returnDate, '|');
+            std::getline(ss, returnedStr, '|');
+
+            int rid = std::stoi(idStr);
+            BorrowRecord* rec = new BorrowRecord(rid, userId, bookIsbn, borrowDate, dueDate);
+            if (returnedStr == "1") {
+                rec-&gt;markReturned(returnDate);
+            }
+            records.push_back(rec);
+            if (rid &gt;= nextRecordId) nextRecordId = rid + 1;
+        }
+        recordFile.close();
+    }
+}
+
+void LibrarySystem::saveData() {
+    ensureDataDir();
+
+    // --- 保存用户 ---
+    std::ofstream userFile("data/users.txt");
+    for (const auto u : users) {
+        userFile &lt;&lt; u-&gt;getId() &lt;&lt; "|" &lt;&lt; u-&gt;getName() &lt;&lt; "|"
+                 &lt;&lt; u-&gt;getPassword() &lt;&lt; "|" &lt;&lt; u-&gt;getRole() &lt;&lt; "|";
+        if (u-&gt;getRole() == "Reader") {
+            Reader* r = dynamic_cast&lt;Reader*&gt;(u);
+            const auto&amp; isbns = r-&gt;getBorrowedIsbns();
+            for (size_t i = 0; i &lt; isbns.size(); i++) {
+                if (i &gt; 0) userFile &lt;&lt; ",";
+                userFile &lt;&lt; isbns[i];
+            }
+        } else if (u-&gt;getRole() == "Admin") {
+            Admin* a = dynamic_cast&lt;Admin*&gt;(u);
+            userFile &lt;&lt; a-&gt;getDepartment();
+        }
+        userFile &lt;&lt; "\n";
+    }
+    userFile.close();
+
+    // --- 保存图书（多态序列化） ---
+    std::ofstream bookFile("data/books.txt");
+    for (const auto b : books) {
+        bookFile &lt;&lt; b-&gt;serialize() &lt;&lt; "\n";
+    }
+    bookFile.close();
+
+    // --- 保存借阅记录 ---
+    std::ofstream recordFile("data/records.txt");
+    for (const auto r : records) {
+        recordFile &lt;&lt; r-&gt;serialize() &lt;&lt; "\n";
+    }
+    recordFile.close();
+}
+
+// ==================== 查询辅助 ====================
+
+User* LibrarySystem::findUserById(const std::string&amp; id) {
+    for (auto u : users) {
+        if (u-&gt;getId() == id) return u;
+    }
+    return nullptr;
+}
+
+Book* LibrarySystem::findBookByIsbn(const std::string&amp; isbn) {
+    for (auto b : books) {
+        if (b-&gt;getIsbn() == isbn) return b;
+    }
+    return nullptr;
+}
+
+std::vector&lt;Book*&gt; LibrarySystem::searchBooks(const std::string&amp; keyword) {
+    std::vector&lt;Book*&gt; results;
+    std::string kwLower = keyword;
+    std::transform(kwLower.begin(), kwLower.end(), kwLower.begin(), ::tolower);
+
+    for (auto b : books) {
+        std::string title = b-&gt;getTitle();
+        std::string author = b-&gt;getAuthor();
+        std::string isbn = b-&gt;getIsbn();
+        std::transform(title.begin(), title.end(), title.begin(), ::tolower);
+        std::transform(author.begin(), author.end(), author.begin(), ::tolower);
+
+        if (title.find(kwLower) != std::string::npos ||
+            author.find(kwLower) != std::string::npos ||
+            isbn.find(kwLower) != std::string::npos) {
+            results.push_back(b);
+        }
+    }
+    return results;
+}
+
+std::vector&lt;BorrowRecord*&gt; LibrarySystem::getRecordsByUser(const std::string&amp; userId) {
+    std::vector&lt;BorrowRecord*&gt; result;
+    for (auto r : records) {
+        if (r-&gt;getUserId() == userId) result.push_back(r);
+    }
+    return result;
+}
+
+std::vector&lt;BorrowRecord*&gt; LibrarySystem::getActiveRecordsByUser(const std::string&amp; userId) {
+    std::vector&lt;BorrowRecord*&gt; result;
+    for (auto r : records) {
+        if (r-&gt;getUserId() == userId &amp;&amp; !r-&gt;isReturned()) result.push_back(r);
+    }
+    return result;
+}
+
+void LibrarySystem::displayBooks(const std::vector&lt;Book*&gt;&amp; bookList) {
+    if (bookList.empty()) {
+        std::cout &lt;&lt; "  (No books found)\n";
+        return;
+    }
+    for (size_t i = 0; i &lt; bookList.size(); i++) {
+        std::cout &lt;&lt; "  " &lt;&lt; (i + 1) &lt;&lt; ". ";
+        bookList[i]-&gt;display();  // ★ 多态调用：根据实际类型分发到对应 display()
+    }
+}
+
+void LibrarySystem::checkOverdueBooks(Reader* reader) {
+    std::string today = BorrowRecord::getCurrentDate();
+    int overdueCount = 0;
+    for (auto r : records) {
+        if (r-&gt;getUserId() == reader-&gt;getId() &amp;&amp; !r-&gt;isReturned() &amp;&amp; r-&gt;isOverdue(today)) {
+            if (overdueCount == 0) {
+                std::cout &lt;&lt; "\n  ⚠ WARNING: You have overdue book(s):\n";
+            }
+            Book* b = findBookByIsbn(r-&gt;getBookIsbn());
+            std::cout &lt;&lt; "    - \"" &lt;&lt; (b ? b-&gt;getTitle() : r-&gt;getBookIsbn())
+                      &lt;&lt; "\" was due on " &lt;&lt; r-&gt;getDueDate() &lt;&lt; "\n";
+            overdueCount++;
+        }
+    }
+    if (overdueCount &gt; 0) {
+        std::cout &lt;&lt; "  Please return them as soon as possible!\n";
+    }
+}
+
+// ==================== 登录与注册 ====================
+
+void LibrarySystem::loginScreen() {
+    std::string id, password;
+    std::cout &lt;&lt; "\n";
+    std::cout &lt;&lt; "+========================================+\n";
+    std::cout &lt;&lt; "|       LIBRARY MANAGEMENT SYSTEM        |\n";
+    std::cout &lt;&lt; "+========================================+\n";
+    std::cout &lt;&lt; "|            USER LOGIN                  |\n";
+    std::cout &lt;&lt; "+========================================+\n";
+    std::cout &lt;&lt; "User ID: ";
+    std::getline(std::cin, id);
+    std::cout &lt;&lt; "Password: ";
+    std::getline(std::cin, password);
+
+    User* user = findUserById(id);
+    if (user &amp;&amp; user-&gt;checkPassword(password)) {
+        currentUser = user;
+        std::cout &lt;&lt; "\n✅ Login successful! Welcome, "
+                  &lt;&lt; user-&gt;getName() &lt;&lt; " (" &lt;&lt; user-&gt;getRole() &lt;&lt; ")\n";
+
+        // 如果是读者，检查逾期
+        if (user-&gt;getRole() == "Reader") {
+            checkOverdueBooks(dynamic_cast&lt;Reader*&gt;(user));
+        }
+    } else {
+        std::cout &lt;&lt; "\n❌ Invalid credentials. Please try again.\n";
+        currentUser = nullptr;
+    }
+}
+
+void LibrarySystem::registerScreen() {
+    std::string id, name, password;
+    std::cout &lt;&lt; "\n";
+    std::cout &lt;&lt; "+========================================+\n";
+    std::cout &lt;&lt; "|          READER REGISTRATION           |\n";
+    std::cout &lt;&lt; "+========================================+\n";
+
+    std::cout &lt;&lt; "Enter new User ID: ";
+    std::getline(std::cin, id);
+
+    if (findUserById(id)) {
+        std::cout &lt;&lt; "❌ User ID already exists. Please choose another.\n";
+        return;
+    }
+
+    std::cout &lt;&lt; "Enter your name: ";
+    std::getline(std::cin, name);
+    std::cout &lt;&lt; "Enter password: ";
+    std::getline(std::cin, password);
+
+    users.push_back(new Reader(id, name, password));
+    std::cout &lt;&lt; "✅ Registration successful! You can now log in.\n";
+}
+
+// ==================== 管理员功能 ====================
+
+void LibrarySystem::adminAddBook() {
+    std::cout &lt;&lt; "\n--- Add New Book ---\n";
+    std::cout &lt;&lt; "Book type (1=PaperBook, 2=EBook, 3=Journal): ";
+
+    int typeChoice;
+    std::cin &gt;&gt; typeChoice;
+    std::cin.ignore();
+
+    std::string isbn, title, author, publisher;
+    int year;
+
+    std::cout &lt;&lt; "ISBN: "; std::getline(std::cin, isbn);
+
+    if (findBookByIsbn(isbn)) {
+        std::cout &lt;&lt; "❌ A book with this ISBN already exists.\n";
+        return;
+    }
+
+    std::cout &lt;&lt; "Title: "; std::getline(std::cin, title);
+    std::cout &lt;&lt; "Author: "; std::getline(std::cin, author);
+    std::cout &lt;&lt; "Publisher: "; std::getline(std::cin, publisher);
+    std::cout &lt;&lt; "Year: "; std::cin &gt;&gt; year;
+    std::cin.ignore();
+
+    switch (typeChoice) {
+        case 1: {
+            int pages;
+            std::string coverType;
+            std::cout &lt;&lt; "Pages: "; std::cin &gt;&gt; pages;
+            std::cin.ignore();
+            std::cout &lt;&lt; "Cover type (Hardcover/Paperback): ";
+            std::getline(std::cin, coverType);
+            books.push_back(new PaperBook(isbn, title, author, publisher,
+                                          year, pages, coverType));
+            break;
+        }
+        case 2: {
+            double fileSize;
+            std::string format;
+            std::cout &lt;&lt; "File size (MB): "; std::cin &gt;&gt; fileSize;
+            std::cin.ignore();
+            std::cout &lt;&lt; "Format (PDF/EPUB/MOBI): ";
+            std::getline(std::cin, format);
+            books.push_back(new EBook(isbn, title, author, publisher,
+                                      year, fileSize, format));
+            break;
+        }
+        case 3: {
+            int volume, issue;
+            std::string field;
+            std::cout &lt;&lt; "Volume: "; std::cin &gt;&gt; volume;
+            std::cout &lt;&lt; "Issue: "; std::cin &gt;&gt; issue;
+            std::cin.ignore();
+            std::cout &lt;&lt; "Field: "; std::getline(std::cin, field);
+            books.push_back(new Journal(isbn, title, author, publisher,
+                                        year, volume, issue, field));
+            break;
+        }
+        default:
+            std::cout &lt;&lt; "❌ Invalid book type.\n";
+            return;
+    }
+
+    std::cout &lt;&lt; "✅ Book added successfully.\n";
+}
+
+void LibrarySystem::adminDeleteBook() {
+    std::cout &lt;&lt; "\n--- Delete Book ---\n";
+    std::cout &lt;&lt; "Enter ISBN of book to delete: ";
+    std::string isbn;
+    std::getline(std::cin, isbn);
+
+    // 检查是否有人正在借阅
+    for (auto r : records) {
+        if (r-&gt;getBookIsbn() == isbn &amp;&amp; !r-&gt;isReturned()) {
+            std::cout &lt;&lt; "❌ Cannot delete: book is currently borrowed.\n";
+            return;
+        }
+    }
+
+    for (auto it = books.begin(); it != books.end(); ++it) {
+        if ((*it)-&gt;getIsbn() == isbn) {
+            std::cout &lt;&lt; "Deleting: ";
+            (*it)-&gt;display();
+            delete *it;
+            books.erase(it);
+            std::cout &lt;&lt; "✅ Book deleted successfully.\n";
+            return;
+        }
+    }
+    std::cout &lt;&lt; "❌ Book not found.\n";
+}
+
+void LibrarySystem::adminSearchBooks() {
+    std::cout &lt;&lt; "\n--- Search Books ---\n";
+    std::cout &lt;&lt; "Enter keyword (title/author/ISBN): ";
+    std::string keyword;
+    std::getline(std::cin, keyword);
+
+    auto results = searchBooks(keyword);
+    std::cout &lt;&lt; "\nFound " &lt;&lt; results.size() &lt;&lt; " result(s):\n";
+    displayBooks(results);  // ★ 多态显示
+}
+
+void LibrarySystem::adminListAllBooks() {
+    std::cout &lt;&lt; "\n--- All Books (" &lt;&lt; books.size() &lt;&lt; " total) ---\n";
+    displayBooks(books);  // ★ 多态显示：PaperBook/EBook/Journal 各显其形
+}
+
+void LibrarySystem::adminListAllUsers() {
+    std::cout &lt;&lt; "\n--- All Users (" &lt;&lt; users.size() &lt;&lt; " total) ---\n";
+    for (size_t i = 0; i &lt; users.size(); i++) {
+        std::cout &lt;&lt; "  " &lt;&lt; (i + 1) &lt;&lt; ". ";
+        users[i]-&gt;display();  // ★ 多态调用
+    }
+}
+
+void LibrarySystem::adminViewAllRecords() {
+    std::cout &lt;&lt; "\n--- All Borrow Records (" &lt;&lt; records.size() &lt;&lt; " total) ---\n";
+    if (records.empty()) {
+        std::cout &lt;&lt; "  (No records)\n";
+        return;
+    }
+    for (const auto r : records) {
+        std::cout &lt;&lt; "  ";
+        r-&gt;display();
+    }
+}
+
+void LibrarySystem::adminAddNewAdmin() {
+    std::string id, name, password, dept;
+    std::cout &lt;&lt; "\n--- Add New Admin ---\n";
+    std::cout &lt;&lt; "New Admin ID: "; std::getline(std::cin, id);
+    if (findUserById(id)) {
+        std::cout &lt;&lt; "❌ User ID already exists.\n";
+        return;
+    }
+    std::cout &lt;&lt; "Name: "; std::getline(std::cin, name);
+    std::cout &lt;&lt; "Password: "; std::getline(std::cin, password);
+    std::cout &lt;&lt; "Department: "; std::getline(std::cin, dept);
+    users.push_back(new Admin(id, name, password, dept));
+    std::cout &lt;&lt; "✅ Admin account created.\n";
+}
+
+void LibrarySystem::adminLoop() {
+    while (running &amp;&amp; currentUser) {
+        int choice = currentUser-&gt;showMenu();  // ★ 多态菜单
+        switch (choice) {
+            case 1: adminAddBook(); break;
+            case 2: adminDeleteBook(); break;
+            case 3: adminSearchBooks(); break;
+            case 4: adminListAllBooks(); break;
+            case 5: adminListAllUsers(); break;
+            case 6: adminViewAllRecords(); break;
+            case 7: adminAddNewAdmin(); break;
+            case 0:
+                std::cout &lt;&lt; "Goodbye, " &lt;&lt; currentUser-&gt;getName() &lt;&lt; "!\n";
+                currentUser = nullptr;
+                break;
+            default:
+                std::cout &lt;&lt; "Invalid choice. Please try again.\n";
+                break;
+        }
+    }
+}
+
+// ==================== 读者功能 ====================
+
+void LibrarySystem::readerSearchBooks() {
+    std::cout &lt;&lt; "\n--- Search Books ---\n";
+    std::cout &lt;&lt; "Enter keyword (title/author/ISBN): ";
+    std::string keyword;
+    std::getline(std::cin, keyword);
+
+    auto results = searchBooks(keyword);
+    std::cout &lt;&lt; "\nFound " &lt;&lt; results.size() &lt;&lt; " result(s):\n";
+    displayBooks(results);  // ★ 多态显示
+}
+
+void LibrarySystem::readerListAllBooks() {
+    std::cout &lt;&lt; "\n--- All Books (" &lt;&lt; books.size() &lt;&lt; " total) ---\n";
+    displayBooks(books);  // ★ 多态显示
+}
+
+void LibrarySystem::readerBorrowBook() {
+    Reader* reader = dynamic_cast&lt;Reader*&gt;(currentUser);
+    if (!reader) return;
+
+    if (!reader-&gt;canBorrow()) {
+        std::cout &lt;&lt; "\n❌ You have reached the maximum borrow limit ("
+                  &lt;&lt; Reader::MAX_BORROW &lt;&lt; " books).\n";
+        std::cout &lt;&lt; "   Please return some books before borrowing more.\n";
+        return;
+    }
+
+    std::cout &lt;&lt; "\n--- Borrow a Book ---\n";
+    std::cout &lt;&lt; "Enter ISBN of the book: ";
+    std::string isbn;
+    std::getline(std::cin, isbn);
+
+    Book* book = findBookByIsbn(isbn);
+    if (!book) {
+        std::cout &lt;&lt; "❌ Book not found.\n";
+        return;
+    }
+
+    if (!book-&gt;isAvailable()) {
+        std::cout &lt;&lt; "❌ This book is currently borrowed by someone else.\n";
+        return;
+    }
+
+    if (reader-&gt;hasBorrowed(isbn)) {
+        std::cout &lt;&lt; "❌ You have already borrowed this book.\n";
+        return;
+    }
+
+    // 执行借阅
+    std::string today = BorrowRecord::getCurrentDate();
+    std::string dueDate = BorrowRecord::calcDueDate(today);
+
+    book-&gt;setAvailable(false);
+    reader-&gt;addBorrowedIsbn(isbn);
+    records.push_back(new BorrowRecord(nextRecordId++, reader-&gt;getId(),
+                                       isbn, today, dueDate));
+
+    std::cout &lt;&lt; "✅ Book borrowed successfully!\n";
+    std::cout &lt;&lt; "   Book: \"" &lt;&lt; book-&gt;getTitle() &lt;&lt; "\"\n";
+    std::cout &lt;&lt; "   Borrow date: " &lt;&lt; today &lt;&lt; "\n";
+    std::cout &lt;&lt; "   Due date: " &lt;&lt; dueDate &lt;&lt; "\n";
+    std::cout &lt;&lt; "   Remaining quota: "
+              &lt;&lt; (Reader::MAX_BORROW - reader-&gt;getBorrowedCount()) &lt;&lt; "/"
+              &lt;&lt; Reader::MAX_BORROW &lt;&lt; "\n";
+}
+
+void LibrarySystem::readerReturnBook() {
+    Reader* reader = dynamic_cast&lt;Reader*&gt;(currentUser);
+    if (!reader) return;
+
+    auto active = getActiveRecordsByUser(reader-&gt;getId());
+    if (active.empty()) {
+        std::cout &lt;&lt; "\n📚 You have no books to return.\n";
+        return;
+    }
+
+    std::cout &lt;&lt; "\n--- Return a Book ---\n";
+    std::cout &lt;&lt; "Your currently borrowed books:\n";
+    for (size_t i = 0; i &lt; active.size(); i++) {
+        Book* b = findBookByIsbn(active[i]-&gt;getBookIsbn());
+        std::cout &lt;&lt; "  " &lt;&lt; (i + 1) &lt;&lt; ". ";
+        if (b) {
+            std::cout &lt;&lt; "\"" &lt;&lt; b-&gt;getTitle() &lt;&lt; "\" (ISBN: " &lt;&lt; b-&gt;getIsbn()
+                      &lt;&lt; ") Due: " &lt;&lt; active[i]-&gt;getDueDate();
+        } else {
+            std::cout &lt;&lt; "ISBN: " &lt;&lt; active[i]-&gt;getBookIsbn()
+                      &lt;&lt; " Due: " &lt;&lt; active[i]-&gt;getDueDate();
+        }
+        if (active[i]-&gt;isOverdue(BorrowRecord::getCurrentDate())) {
+            std::cout &lt;&lt; " ⚠ OVERDUE";
+        }
+        std::cout &lt;&lt; "\n";
+    }
+
+    std::cout &lt;&lt; "\nEnter ISBN of the book to return (or 0 to cancel): ";
+    std::string isbn;
+    std::getline(std::cin, isbn);
+    if (isbn == "0") return;
+
+    Book* book = findBookByIsbn(isbn);
+    if (!book) {
+        std::cout &lt;&lt; "❌ Book not found.\n";
+        return;
+    }
+
+    if (!reader-&gt;hasBorrowed(isbn)) {
+        std::cout &lt;&lt; "❌ You haven't borrowed this book.\n";
+        return;
+    }
+
+    // 执行归还
+    std::string today = BorrowRecord::getCurrentDate();
+    book-&gt;setAvailable(true);
+    reader-&gt;removeBorrowedIsbn(isbn);
+
+    // 更新借阅记录
+    for (auto r : records) {
+        if (r-&gt;getBookIsbn() == isbn &amp;&amp; r-&gt;getUserId() == reader-&gt;getId()
+            &amp;&amp; !r-&gt;isReturned()) {
+            r-&gt;markReturned(today);
+            if (r-&gt;isOverdue(today)) {
+                std::cout &lt;&lt; "\n⚠ This book was overdue (Due: " &lt;&lt; r-&gt;getDueDate()
+                          &lt;&lt; "). Please be more careful next time!\n";
+            }
+            break;
+        }
+    }
+
+    std::cout &lt;&lt; "✅ Book \"" &lt;&lt; book-&gt;getTitle() &lt;&lt; "\" returned successfully.\n";
+}
+
+void LibrarySystem::readerViewMyRecords() {
+    Reader* reader = dynamic_cast&lt;Reader*&gt;(currentUser);
+    if (!reader) return;
+
+    auto myRecords = getRecordsByUser(reader-&gt;getId());
+    std::cout &lt;&lt; "\n--- My Borrow Records (" &lt;&lt; myRecords.size() &lt;&lt; " total) ---\n";
+    if (myRecords.empty()) {
+        std::cout &lt;&lt; "  (No records)\n";
+        return;
+    }
+    for (const auto r : myRecords) {
+        std::cout &lt;&lt; "  ";
+        r-&gt;display();
+    }
+}
+
+void LibrarySystem::readerViewProfile() {
+    std::cout &lt;&lt; "\n--- My Profile ---\n";
+    std::cout &lt;&lt; "  ";
+    currentUser-&gt;display();  // ★ 多态调用
+    Reader* reader = dynamic_cast&lt;Reader*&gt;(currentUser);
+    if (reader) {
+        std::cout &lt;&lt; "  Currently borrowed: " &lt;&lt; reader-&gt;getBorrowedCount()
+                  &lt;&lt; "/" &lt;&lt; Reader::MAX_BORROW &lt;&lt; "\n";
+        const auto&amp; isbns = reader-&gt;getBorrowedIsbns();
+        if (!isbns.empty()) {
+            std::cout &lt;&lt; "  Borrowed ISBNs:\n";
+            for (const auto&amp; isbn : isbns) {
+                Book* b = findBookByIsbn(isbn);
+                std::cout &lt;&lt; "    - " &lt;&lt; (b ? b-&gt;getTitle() : "Unknown")
+                          &lt;&lt; " (" &lt;&lt; isbn &lt;&lt; ")\n";
+            }
+        }
+    }
+}
+
+void LibrarySystem::readerLoop() {
+    Reader* reader = dynamic_cast&lt;Reader*&gt;(currentUser);
+    if (!reader) return;
+
+    while (running &amp;&amp; currentUser) {
+        int choice = currentUser-&gt;showMenu();  // ★ 多态菜单分发
+        switch (choice) {
+            case 1: readerSearchBooks(); break;
+            case 2: readerListAllBooks(); break;
+            case 3: readerBorrowBook(); break;
+            case 4: readerReturnBook(); break;
+            case 5: readerViewMyRecords(); break;
+            case 6: readerViewProfile(); break;
+            case 0:
+                std::cout &lt;&lt; "Goodbye, " &lt;&lt; currentUser-&gt;getName() &lt;&lt; "!\n";
+                currentUser = nullptr;
+                break;
+            default:
+                std::cout &lt;&lt; "Invalid choice. Please try again.\n";
+                break;
+        }
+    }
+}
+
+// ==================== 主循环 ====================
+
+void LibrarySystem::run() {
+    loadData();
+
+    std::cout &lt;&lt; "\n";
+    std::cout &lt;&lt; "╔════════════════════════════════════════╗\n";
+    std::cout &lt;&lt; "║   WELCOME TO LIBRARY MANAGEMENT SYSTEM ║\n";
+    std::cout &lt;&lt; "║         图书借阅管理系统 v2.0          ║\n";
+    std::cout &lt;&lt; "╚════════════════════════════════════════╝\n";
+
+    while (running) {
+        std::cout &lt;&lt; "\n";
+        std::cout &lt;&lt; "+========================================+\n";
+        std::cout &lt;&lt; "|              MAIN MENU                 |\n";
+        std::cout &lt;&lt; "+========================================+\n";
+        std::cout &lt;&lt; "|  1. Login (Admin / Reader)             |\n";
+        std::cout &lt;&lt; "|  2. Register (New Reader)              |\n";
+        std::cout &lt;&lt; "|  0. Save &amp; Exit                        |\n";
+        std::cout &lt;&lt; "+========================================+\n";
+        std::cout &lt;&lt; "Enter your choice: ";
+
+        int choice;
+        std::cin &gt;&gt; choice;
+        std::cin.ignore();
+
+        switch (choice) {
+            case 1:
+                loginScreen();
+                if (currentUser) {
+                    if (currentUser-&gt;getRole() == "Admin") {
+                        adminLoop();
+                    } else if (currentUser-&gt;getRole() == "Reader") {
+                        readerLoop();
+                    }
+                }
+                break;
+            case 2:
+                registerScreen();
+                break;
+            case 0:
+                std::cout &lt;&lt; "\nSaving data...\n";
+                saveData();
+                std::cout &lt;&lt; "✅ Data saved. Goodbye!\n";
+                running = false;
+                break;
+            default:
+                std::cout &lt;&lt; "Invalid choice. Please try again.\n";
+                break;
+        }
+    }
+}
+</pre>
+
+<p style="text-align:center; margin:40px 0;">— 报告完 —</p>
+</body>
+</html>
